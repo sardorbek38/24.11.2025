@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.timer-container {
+    background: #2a2a2a;
+    border: 3px solid #5815d3;
+    border-radius: 20px;
+    padding: 60px 80px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.timer-display {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.time-unit {
+    text-align: center;
+    background: #1a1a1a;
+    padding: 30px 35px;
+    border-radius: 15px;
+    min-width: 140px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.time-unit.active {
+    border: 3px solid #3a41a1;
+    background: #252525;
+}
+
+.time-value {
+    font-size: 72px;
+    font-weight: bold;
+    color: #ffffff;
+    font-family: 'Courier New', monospace;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.time-label {
+    font-size: 18px;
+    color: #d4af37;
+    text-transform: capitalize;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.separator {
+    font-size: 48px;
+    color: #d4af37;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 -5px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #d4af37;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(0.9);
+    }
+}
+
+.date-display {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid #3a3a3a;
+    color: #888;
+    font-size: 18px;
+}
+
+/* Responsive dizayn */
+@media (max-width: 768px) {
+    .timer-container {
+        padding: 40px 30px;
+    }
+
+    .timer-display {
+        gap: 10px;
+    }
+
+    .time-unit {
+        padding: 20px 15px;
+        min-width: 90px;
+    }
+
+    .time-value {
+        font-size: 48px;
+    }
+
+    .time-label {
+        font-size: 14px;
+    }
+
+    .separator {
+        font-size: 32px;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .date-display {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .timer-container {
+        padding: 30px 20px;
+    }
+
+    .time-unit {
+        padding: 15px 10px;
+        min-width: 70px;
+    }
+
+    .time-value {
+        font-size: 36px;
+    }
+
+    .time-label {
+        font-size: 12px;
+    }
+
+    .separator {
+        gap: 5px;
+    }
+}
